@@ -1,5 +1,5 @@
 /* ==========================================================
-   app.js — もず診断
+   app.js — ハム診断
    セキュリティ方針:
    - innerHTML / insertAdjacentHTML は使用しない(DOM API + textContent のみ)
    - ユーザー入力は長さ制限 + 制御文字除去でサニタイズ
@@ -106,7 +106,7 @@
     picks.forEach((i) => list.appendChild(el("li", {}, ARUARU[i].t)));
 
     const shareText =
-      "【もず診断|大阪公立大学あるある診断】\n" +
+      "【ハム診断|大阪公立大学あるある診断】\n" +
       nm + "さんは「" + type.n + "」型(あるある濃度" + pct + "%)でした。\n" +
       HASHTAG_SHINDAN;
     const shareBtn = $("r-share");
