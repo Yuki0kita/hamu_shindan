@@ -1,0 +1,304 @@
+/* ==========================================================
+   style.css — もず診断
+   トンマナ: 「BOXにいる気さくな先輩」
+   カラー根拠: 中百舌鳥の銀杏並木(黄) × 大学らしい紺
+   シェイプ: 大きめの丸み・余白多め・Primaryは限定使用
+   ========================================================== */
+
+/* ---------- 1. プリミティブトークン ---------- */
+:root {
+  /* color */
+  --ginkgo-100: #FDF6E0;
+  --ginkgo-300: #F8DE8D;
+  --ginkgo-500: #EFB92B;
+  --ginkgo-700: #B8860F;
+  --navy-500: #33507F;
+  --navy-700: #21365C;
+  --navy-900: #131F38;
+  --paper-0: #FFFFFF;
+  --paper-1: #FBF8F0;
+  --paper-2: #F4EFE1;
+  --ink-900: #26251F;
+  --ink-500: #6E6A5B;
+  --line-1: #E7E0CD;
+
+  /* radius (mixi2的な丸み) */
+  --r-s: 12px;
+  --r-m: 20px;
+  --r-l: 28px;
+  --r-pill: 999px;
+
+  /* spacing */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px;
+  --sp-4: 16px; --sp-5: 24px; --sp-6: 32px;
+
+  /* effect */
+  --shadow-1: 0 2px 10px rgba(33, 54, 92, .07);
+  --shadow-2: 0 10px 30px rgba(33, 54, 92, .14);
+
+  /* motion */
+  --spring: cubic-bezier(.34, 1.4, .44, 1);
+}
+
+/* ---------- 2. セマンティックトークン ---------- */
+:root {
+  --c-bg: var(--paper-1);
+  --c-surface: var(--paper-0);
+  --c-surface-sub: var(--ginkgo-100);
+  --c-text: var(--ink-900);
+  --c-text-sub: var(--ink-500);
+  --c-primary: var(--navy-700);        /* アクション(限定使用) */
+  --c-primary-press: var(--navy-900);
+  --c-accent: var(--ginkgo-500);       /* 装飾・強調 */
+  --c-accent-deep: var(--ginkgo-700);
+  --c-border: var(--line-1);
+  --c-focus: var(--navy-500);
+}
+
+/* ---------- 3. ベース ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { font-size: 16px; }
+body {
+  font-family: "Hiragino Maru Gothic ProN", -apple-system, BlinkMacSystemFont,
+    "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  background: var(--c-bg);
+  color: var(--c-text);
+  line-height: 1.75;
+  min-height: 100dvh;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.wrap { max-width: 480px; margin: 0 auto; padding: 0 var(--sp-4) 88px; }
+:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 3px; border-radius: var(--r-s); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- 4. ヘッダー ---------- */
+header { padding: var(--sp-6) 0 var(--sp-2); text-align: center; }
+.brand-leaf { width: 34px; height: 34px; margin-bottom: var(--sp-2); }
+h1 { font-size: 1.7rem; font-weight: 800; letter-spacing: .03em; line-height: 1.35; color: var(--navy-900); }
+h1 .accent { color: var(--c-accent-deep); }
+.lead { font-size: .84rem; color: var(--c-text-sub); margin-top: var(--sp-2); }
+
+/* ---------- 5. タブ ---------- */
+.tabs {
+  display: flex; gap: var(--sp-1);
+  margin: var(--sp-5) 0 var(--sp-4);
+  background: var(--c-surface); border: 1px solid var(--c-border);
+  border-radius: var(--r-pill); padding: 5px;
+  box-shadow: var(--shadow-1);
+  position: sticky; top: var(--sp-2); z-index: 20;
+}
+.tab {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; /* HIG: 最小タップ領域 */
+  border: none; background: transparent; font-family: inherit;
+  font-size: .86rem; font-weight: 700; color: var(--c-text-sub);
+  border-radius: var(--r-pill); cursor: pointer;
+  transition: transform .25s var(--spring), background .2s, color .2s;
+}
+.tab svg { width: 15px; height: 15px; }
+.tab[aria-selected="true"] { background: var(--c-primary); color: #fff; }
+.tab:active { transform: scale(.94); }
+
+/* ---------- 6. パネル ---------- */
+.panel { display: none; }
+.panel.active { display: block; animation: rise .3s ease; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ---------- 7. カード / フォーム ---------- */
+.card {
+  background: var(--c-surface); border: 1px solid var(--c-border);
+  border-radius: var(--r-l); box-shadow: var(--shadow-1);
+  padding: var(--sp-5);
+}
+.field { margin-bottom: var(--sp-4); }
+label { display: block; font-size: .8rem; font-weight: 700; margin-bottom: var(--sp-2); }
+input[type="text"], select {
+  width: 100%; min-height: 48px; font-family: inherit; font-size: 1rem;
+  padding: 12px 16px; border: 1.5px solid var(--c-border);
+  border-radius: var(--r-m); background: var(--paper-1); color: var(--c-text);
+  appearance: none; transition: border-color .15s;
+}
+input:focus, select:focus { outline: none; border-color: var(--c-focus); }
+.select-wrap { position: relative; }
+.select-wrap::after {
+  content: ""; position: absolute; right: 18px; top: 50%;
+  width: 8px; height: 8px; border-right: 2px solid var(--c-text-sub);
+  border-bottom: 2px solid var(--c-text-sub);
+  transform: translateY(-70%) rotate(45deg); pointer-events: none;
+}
+.error-msg { display: none; font-size: .76rem; color: #B3261E; margin-top: var(--sp-1); }
+.error-msg.show { display: block; }
+
+.btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; min-height: 52px; border: none; font-family: inherit;
+  font-size: 1.02rem; font-weight: 800; letter-spacing: .06em;
+  background: var(--c-primary); color: #fff;
+  border-radius: var(--r-pill); cursor: pointer;
+  transition: transform .25s var(--spring), background .15s;
+}
+.btn:active { transform: scale(.96); background: var(--c-primary-press); }
+.hint { font-size: .74rem; color: var(--c-text-sub); margin-top: var(--sp-3); text-align: center; }
+
+/* ---------- 8. 結果カード(学生証モチーフ) ---------- */
+.idcard {
+  margin-top: var(--sp-5); border-radius: var(--r-l); overflow: hidden;
+  background: var(--c-surface); border: 1px solid var(--c-border);
+  box-shadow: var(--shadow-2); display: none;
+}
+.idcard.show { display: block; animation: pop .5s var(--spring); }
+@keyframes pop { from { opacity: 0; transform: translateY(16px) scale(.95); } to { opacity: 1; transform: none; } }
+.id-head {
+  background: linear-gradient(110deg, var(--navy-900), var(--navy-500) 85%);
+  color: #fff; padding: var(--sp-3) var(--sp-4);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.id-head .t { font-size: .7rem; letter-spacing: .24em; font-weight: 700; opacity: .9; }
+.id-head .no { font-size: .68rem; font-variant-numeric: tabular-nums; opacity: .7; }
+.id-body { padding: var(--sp-5) var(--sp-4) var(--sp-4); }
+.id-name { font-size: .8rem; color: var(--c-text-sub); }
+.id-name b { font-size: 1.05rem; color: var(--c-text); margin-right: 4px; }
+.id-type-label {
+  font-size: .68rem; letter-spacing: .18em; color: var(--c-accent-deep);
+  font-weight: 800; margin-top: var(--sp-3);
+}
+.id-type { font-size: 1.44rem; font-weight: 900; line-height: 1.4; color: var(--navy-900); margin: 2px 0 var(--sp-2); }
+.id-desc { font-size: .87rem; }
+
+.meter { margin: var(--sp-4) 0 var(--sp-1); }
+.meter .m-row { display: flex; justify-content: space-between; font-size: .74rem; font-weight: 700; color: var(--c-text-sub); }
+.meter .m-row b { color: var(--c-accent-deep); font-size: .95rem; }
+.m-bar { position: relative; height: 12px; border-radius: var(--r-pill); background: var(--paper-2); margin-top: 6px; }
+.m-fill {
+  height: 100%; border-radius: var(--r-pill); width: 0;
+  background: linear-gradient(90deg, var(--ginkgo-300), var(--ginkgo-500));
+  transition: width .9s ease;
+}
+.m-leaf {
+  position: absolute; top: 50%; width: 22px; height: 22px;
+  transform: translate(-50%, -50%); left: 0;
+  transition: left .9s ease;
+}
+
+.id-aruaru { margin-top: var(--sp-4); border-top: 1.5px dashed var(--c-border); padding-top: var(--sp-3); }
+.id-aruaru .a-title { font-size: .72rem; letter-spacing: .14em; font-weight: 800; color: var(--c-text-sub); margin-bottom: var(--sp-2); }
+.id-aruaru ul { list-style: none; }
+.id-aruaru li {
+  font-size: .87rem; background: var(--c-surface-sub);
+  border-radius: var(--r-m); padding: 10px 14px; margin-bottom: var(--sp-2);
+}
+.id-foot { background: var(--paper-1); border-top: 1px solid var(--c-border); padding: var(--sp-3) var(--sp-4); }
+
+.share-x {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; min-height: 50px;
+  background: var(--ink-900); color: #fff; border: none;
+  border-radius: var(--r-pill); font-family: inherit;
+  font-size: .95rem; font-weight: 800; cursor: pointer; text-decoration: none;
+  transition: transform .25s var(--spring);
+}
+.share-x:active { transform: scale(.96); }
+.share-x svg { width: 15px; height: 15px; fill: #fff; }
+
+/* ---------- 9. 図鑑 ---------- */
+.chips { display: flex; gap: var(--sp-2); overflow-x: auto; padding: 2px 2px var(--sp-3); scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: 0 0 auto; min-height: 40px; border: 1.5px solid var(--c-border);
+  background: var(--c-surface); color: var(--c-text-sub);
+  font-family: inherit; font-size: .8rem; font-weight: 700;
+  padding: 0 16px; border-radius: var(--r-pill); cursor: pointer;
+  transition: transform .25s var(--spring), background .2s, color .2s, border-color .2s;
+}
+.chip:active { transform: scale(.92); }
+.chip[aria-pressed="true"] { background: var(--c-accent); border-color: var(--c-accent); color: var(--navy-900); }
+.aruaru-card {
+  background: var(--c-surface); border: 1px solid var(--c-border);
+  border-radius: var(--r-m); padding: var(--sp-4) var(--sp-4) var(--sp-3);
+  margin-bottom: var(--sp-3); box-shadow: var(--shadow-1);
+}
+.aruaru-card .cat { font-size: .66rem; font-weight: 800; letter-spacing: .12em; color: var(--c-accent-deep); }
+.aruaru-card p { font-size: .9rem; margin: 4px 0 var(--sp-2); }
+.mini-share {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 34px;
+  font-size: .74rem; font-weight: 700; color: var(--c-primary);
+  background: var(--paper-1); border: 1px solid var(--c-border);
+  border-radius: var(--r-pill); padding: 0 14px;
+  cursor: pointer; text-decoration: none;
+  transition: transform .25s var(--spring);
+}
+.mini-share:active { transform: scale(.92); }
+.mini-share svg { width: 12px; height: 12px; fill: currentColor; }
+
+/* ---------- 10. 投稿 ---------- */
+.post-steps { list-style: none; counter-reset: s; margin: var(--sp-4) 0 var(--sp-2); }
+.post-steps li { position: relative; padding: 0 0 var(--sp-4) 42px; font-size: .88rem; }
+.post-steps li::before {
+  counter-increment: s; content: counter(s);
+  position: absolute; left: 0; top: 0; width: 28px; height: 28px;
+  border-radius: 50%; background: var(--c-accent); color: var(--navy-900);
+  font-size: .8rem; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ---------- 11. 広告スロット ----------
+   CLS対策: 高さを事前予約する。ラベルでコンテンツと明確に区別する。
+   AdSense導入時は .ad-slot 内にコードを挿入する(README参照)。 */
+.ad-slot {
+  margin: var(--sp-4) 0;
+  min-height: 280px; /* レクタングル想定の高さ予約 */
+  background: var(--paper-2);
+  border: 1px dashed var(--c-border);
+  border-radius: var(--r-m);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  color: var(--c-text-sub); font-size: .74rem;
+}
+.ad-slot::before { content: "スポンサー"; font-size: .64rem; letter-spacing: .16em; margin-bottom: 4px; }
+
+/* ---------- 12. フッター ---------- */
+footer { margin-top: var(--sp-6); text-align: center; font-size: .7rem; color: var(--c-text-sub); }
+footer nav { display: flex; justify-content: center; gap: var(--sp-4); margin-bottom: var(--sp-2); }
+footer a { color: var(--c-text-sub); }
+
+/* ---------- 13. 投稿見出し ---------- */
+.post-title { font-size: .94rem; font-weight: 800; color: var(--navy-700); }
+.post-desc { font-size: .85rem; margin-top: var(--sp-2); }
+
+/* ---------- 14. 法務ページ(privacy.html) ---------- */
+.legal { max-width: 480px; margin: 0 auto; padding: var(--sp-6) var(--sp-4) 88px; }
+.legal h1 { font-size: 1.3rem; margin-bottom: var(--sp-4); color: var(--navy-900); }
+.legal h2 { font-size: 1rem; margin: var(--sp-5) 0 var(--sp-2); color: var(--navy-700); }
+.legal p, .legal li { font-size: .86rem; }
+.legal ul { padding-left: 20px; }
+.legal .back { display: inline-block; margin-top: var(--sp-6); font-size: .84rem; color: var(--navy-700); }
+
+/* ---------- 15. Cookie同意バナー ---------- */
+.consent-bar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 100;
+  margin: 0 auto;
+  max-width: 480px;
+  background: var(--c-surface);
+  border-top: 1px solid var(--c-border);
+  box-shadow: 0 -6px 20px rgba(33, 54, 92, .12);
+  padding: var(--sp-4);
+  padding-bottom: calc(var(--sp-4) + env(safe-area-inset-bottom));
+  animation: consent-up .3s var(--spring);
+}
+@keyframes consent-up { from { transform: translateY(100%); } to { transform: none; } }
+.consent-text { font-size: .8rem; color: var(--c-text); line-height: 1.6; }
+.consent-link { color: var(--navy-700); text-decoration: underline; }
+.consent-btns { display: flex; gap: var(--sp-2); margin-top: var(--sp-3); }
+.consent-btn {
+  flex: 1; min-height: 44px; /* HIG: 最小タップ領域 */
+  border-radius: var(--r-pill); font-family: inherit;
+  font-size: .9rem; font-weight: 800; cursor: pointer;
+  transition: transform .2s var(--spring);
+}
+.consent-btn:active { transform: scale(.96); }
+.consent-deny { background: var(--paper-2); color: var(--c-text-sub); border: 1px solid var(--c-border); }
+.consent-accept { background: var(--c-primary); color: #fff; border: none; }

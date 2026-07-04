@@ -1,0 +1,17 @@
+# Netlify / Cloudflare Pages 用セキュリティヘッダ
+# CSPはこのヘッダを正とする(HTML内のmetaはフォールバック)
+#
+# 【AdSense導入時】script-src / frame-src / img-src / connect-src に
+# 以下を追加すること(READMEの「広告導入手順」参照):
+#   script-src に https://pagead2.googlesyndication.com https://ep2.adtrafficquality.google
+#   frame-src  に https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://ep2.adtrafficquality.google
+#   img-src    に https://*.googlesyndication.com https://*.google.com
+#   connect-src に https://*.googlesyndication.com https://ep1.adtrafficquality.google
+
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com; connect-src https://*.google-analytics.com https://www.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Cross-Origin-Opener-Policy: same-origin

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!--
+  CSPはホスティング側ヘッダ(_headers)を正とする。
+  以下のmetaはヘッダ未設定環境向けのフォールバック。
+  GA4用にGoogleドメインを許可。インライン初期化は使わず
+  js/analytics.js(self)に集約するため script-src に unsafe-inline は不要。
+  AdSense導入時は README の「広告導入手順」のCSPに差し替えること。
+-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com; connect-src https://*.google-analytics.com https://www.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>ハム診断 | 大阪公立大学あるある診断</title>
+<meta name="description" content="名前を入れるだけ。あなたの「大阪公立大学あるあるタイプ」を診断。府大・市大の文化も網羅したあるある図鑑つき。">
+<meta property="og:title" content="ハム診断 | 大阪公立大学あるある診断">
+<meta property="og:description" content="名前を入れるだけ。あなたの「あるあるタイプ」がわかる。">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <!-- シグネチャ: 銀杏の葉(中百舌鳥の銀杏並木がモチーフ) -->
+    <svg class="brand-leaf" viewBox="0 0 48 48" aria-hidden="true">
+      <path d="M24 44c-1-9-1-14 0-18M24 26C12 26 6 18 8 8c10 0 15 6 16 13 1-7 6-13 16-13 2 10-4 18-16 18z"
+            fill="#EFB92B" stroke="#B8860F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    </svg>
+    <h1>ハム診断<br><span class="accent">大阪公立大学あるある</span></h1>
+    <p class="lead">名前を入れるだけ。あなたの「あるあるタイプ」がわかる。</p>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="メニュー">
+    <button class="tab" role="tab" aria-selected="true" data-panel="p-shindan" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.6L20 10l-5.6 1.9L12 18l-1.9-6.1L4 10l6.1-1.4z"/></svg>
+      診断
+    </button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="p-zukan" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 012-2h13v16H6a2 2 0 000 4h13"/></svg>
+      図鑑
+    </button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="p-post" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>
+      投稿
+    </button>
+  </div>
+
+  <!-- 診断 -->
+  <section class="panel active" id="p-shindan" role="tabpanel">
+    <div class="card">
+      <div class="field">
+        <label for="nm">名前(ニックネーム可)</label>
+        <input type="text" id="nm" placeholder="例:はむ太郎" maxlength="20" autocomplete="off" enterkeyhint="go">
+        <p class="error-msg" id="nm-error">名前を入力してください</p>
+      </div>
+      <div class="field">
+        <label for="af">所属キャンパス</label>
+        <div class="select-wrap">
+          <select id="af">
+            <option value="森之宮">森之宮キャンパス</option>
+            <option value="中百舌鳥">中百舌鳥キャンパス</option>
+            <option value="杉本">杉本キャンパス</option>
+            <option value="りんくう">りんくうキャンパス</option>
+            <option value="羽曳野">羽曳野キャンパス</option>
+            <option value="阿倍野">阿倍野キャンパス</option>
+            <option value="卒業生(元府大)">卒業生(元府大)</option>
+            <option value="卒業生(元市大)">卒業生(元市大)</option>
+            <option value="受験生・その他">受験生・その他</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn" id="go" type="button">診断する</button>
+      <p class="hint">同じ名前・同じ所属なら、いつ診断しても同じ結果になります。</p>
+    </div>
+
+    <div class="idcard" id="result" aria-live="polite">
+      <div class="id-head">
+        <span class="t">ARUARU STUDENT CARD</span>
+        <span class="no" id="r-no">No.000000</span>
+      </div>
+      <div class="id-body">
+        <p class="id-name"><b id="r-name"></b>さん<span id="r-af"></span></p>
+        <p class="id-type-label">診断結果 — あなたのタイプ</p>
+        <p class="id-type" id="r-type"></p>
+        <p class="id-desc" id="r-desc"></p>
+        <div class="meter">
+          <div class="m-row"><span>あるある濃度</span><b id="r-pct"></b></div>
+          <div class="m-bar">
+            <div class="m-fill" id="r-bar"></div>
+            <svg class="m-leaf" id="r-leaf" viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M24 44c-1-9-1-14 0-18M24 26C12 26 6 18 8 8c10 0 15 6 16 13 1-7 6-13 16-13 2 10-4 18-16 18z"
+                    fill="#EFB92B" stroke="#B8860F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="id-aruaru">
+          <p class="a-title">あなたに宿る3つのあるある</p>
+          <ul id="r-list"></ul>
+        </div>
+      </div>
+      <div class="id-foot">
+        <a class="share-x" id="r-share" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.2h3.7l-8.1 9.3L24 22.8h-7.5l-5.9-7.7-6.7 7.7H.2l8.7-9.9L0 1.2h7.7l5.3 7 5.9-7zm-1.3 19.4h2L6.6 3.3h-2.2l13.2 17.3z"/></svg>
+          結果をXでシェア
+        </a>
+      </div>
+    </div>
+
+    <!-- 広告スロット1: 診断結果の下(結果閲覧後の自然な位置。誤タップ誘発を避けるためシェアボタンから分離) -->
+    <div class="ad-slot" id="ad-result" aria-label="広告">広告スペース</div>
+  </section>
+
+  <!-- 図鑑 -->
+  <section class="panel" id="p-zukan" role="tabpanel">
+    <div class="chips" id="chips" role="group" aria-label="カテゴリ"></div>
+    <div id="zukan-list"></div>
+    <!-- 広告スロット2: 図鑑リスト末尾 -->
+    <div class="ad-slot" id="ad-zukan" aria-label="広告">広告スペース</div>
+  </section>
+
+  <!-- 投稿 -->
+  <section class="panel" id="p-post" role="tabpanel">
+    <div class="card">
+      <p class="post-title">あなたの「あるある」を教えてください</p>
+      <p class="post-desc">採用されたネタは図鑑と診断に随時追加します。投稿はXのハッシュタグで受け付けています。</p>
+      <ol class="post-steps">
+        <li>下のボタンからXの投稿画面を開く</li>
+        <li>あるあるネタを書く(学部・キャンパス名があると採用率アップ)</li>
+        <li>ハッシュタグ付きのまま投稿する</li>
+      </ol>
+      <a class="share-x" id="post-share" target="_blank" rel="noopener noreferrer"
+         href="https://twitter.com/intent/tweet?text=%23%E5%A4%A7%E9%98%AA%E5%85%AC%E7%AB%8B%E5%A4%A7%E5%AD%A6%E3%81%82%E3%82%8B%E3%81%82%E3%82%8B%E5%8B%9F%E9%9B%86%0A">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.2h3.7l-8.1 9.3L24 22.8h-7.5l-5.9-7.7-6.7 7.7H.2l8.7-9.9L0 1.2h7.7l5.3 7 5.9-7zm-1.3 19.4h2L6.6 3.3h-2.2l13.2 17.3z"/></svg>
+        Xでネタを投稿する
+      </a>
+      <p class="hint">個人が特定される内容・誹謗中傷にあたる投稿は採用できません。</p>
+    </div>
+  </section>
+
+  <footer>
+    <nav>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="privacy.html#contact">お問い合わせ</a>
+    </nav>
+    <p>本サイトは非公式のファンメイドコンテンツです。大阪公立大学とは関係ありません。</p>
+  </footer>
+</div>
+
+<!-- GA4測定ID: 本番のIDを data-ga-id に設定する(未設定なら計測は完全に無効) -->
+<script src="js/analytics.js" data-ga-id="G-XXXXXXXXXX"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
